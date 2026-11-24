@@ -226,7 +226,11 @@
   };
 
   app.stockAlerts = function () {
-    return app.state.products.filter(function (product) { return Number(product.stock) === 0; });
+    return app.state.products.filter(function (product) {
+      var stock = Number(product.stock) || 0;
+      var minimum = Number(product.min) || 0;
+      return stock <= minimum;
+    });
   };
 
   app.stockRisk = function (product) {
